@@ -428,11 +428,6 @@
             </div>
           </div>
         </details>
-
-        <footer class="landing-footer">
-          <span>${escapeHtml(DATA.meta.disclaimer)}</span>
-          <span>Bleu Hen Hospitality Group · “${escapeHtml(DATA.meta.tagline)}”</span>
-        </footer>
       </main>
     `;
   }
@@ -1823,6 +1818,21 @@
     document.title = `${role.shortName} · ${ed.name} (${ed.duration}) — ${DATA.meta.title}`;
   }
 
+  function renderFooter() {
+    const isLanding = state.view === 'home';
+    return `
+      <footer class="site-footer${isLanding ? ' site-footer--narrow' : ''}">
+        <div class="site-footer-inner">
+          <span class="site-footer-disclaimer">${escapeHtml(DATA.meta.disclaimer)}</span>
+          <span class="site-footer-credit">
+            Created by <a href="https://ericchang.dev" target="_blank" rel="noopener">Eric Chang</a>
+            · <a href="https://ericchang.dev" target="_blank" rel="noopener">ericchang.dev</a>
+          </span>
+        </div>
+      </footer>
+    `;
+  }
+
   function render() {
     const app = document.getElementById('app');
     if (!app) return;
@@ -1838,7 +1848,7 @@
       else bodyHtml = renderFacilitatorView(ed);
     }
 
-    app.innerHTML = renderTopbar() + bodyHtml;
+    app.innerHTML = renderTopbar() + bodyHtml + renderFooter();
     updateDocumentTitle();
     bindEvents();
   }
